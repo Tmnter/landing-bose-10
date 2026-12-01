@@ -1,0 +1,10 @@
+nav.menu(aria-label="Main menu")
+  .menu__inner.grid
+    ul.menu__list
+      each link in nav
+        li.menu__item
+          a.menu__link(href=link.href)= link.title
+    .menu__contacts
+      p.menu__label Call to order
+      a.menu__phone(href=contacts.phoneHref)= contacts.phone
+      a.menu__email(href="mailto:" + contacts.email)= contacts.email

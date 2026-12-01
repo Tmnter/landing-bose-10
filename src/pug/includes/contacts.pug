@@ -1,0 +1,12 @@
+section.section.contacts#contacts
+  .grid
+    h2.section-title.contacts__title Contact us
+    form.contacts__form(action="#" method="post")
+      +field({ id: 'name', type: 'text', name: 'name', label: 'Your name', autocomplete: 'name', required: true }).contacts__field
+      +field({ id: 'email', type: 'email', name: 'email', label: 'Email', autocomplete: 'email', required: true }).contacts__field
+      +field({ id: 'message', textarea: true, name: 'message', label: 'Message', required: true }).contacts__field
+      +button('Send message').contacts__submit
+    address.contacts__info
+      a.contacts__link(href=contacts.phoneHref)= contacts.phone
+      a.contacts__link(href="mailto:" + contacts.email)= contacts.email
+      p.contacts__address= contacts.address

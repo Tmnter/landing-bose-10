@@ -1,0 +1,9 @@
+footer.footer
+  .footer__inner.grid
+    a.footer__logo(href="#top" aria-label="Bose, back to top")
+      +icon('logo')
+    ul.footer__list
+      each link in footerLinks
+        li
+          a.footer__link(href=link.href)= link.title
+    p.footer__copy © 2026 Bose

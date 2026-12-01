@@ -1,0 +1,16 @@
+header.header
+  .header__inner.grid
+    .header__bar
+      a.header__logo(href="#top" aria-label="Bose, home")
+        +icon('logo')
+      .header__actions
+        a.header__phone(href=contacts.phoneHref aria-label="Call us")
+          span.header__phone-text= contacts.phone
+          +icon('phone').header__phone-icon
+        label.header__burger(for="menu-toggle")
+          //- burger inline, щоб на hover можна було змінювати лінії через CSS
+          svg.header__icon-open(width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false")
+            line.header__line(x1="3" y1="6" x2="21" y2="6")
+            line.header__line.header__line--middle(x1="3" y1="12" x2="21" y2="12")
+            line.header__line(x1="3" y1="18" x2="21" y2="18")
+          +icon('close').header__icon-close

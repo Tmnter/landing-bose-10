@@ -1,0 +1,7 @@
+section.section.categories#categories
+  .grid
+    h2.section-title.categories__title Shop by category
+    each item in categories
+      a.category.categories__item(class="categories__item--" + item.size href="#")
+        +picture({ name: item.image.name, alt: item.image.alt, width: 1200, height: 800, sizes: '(min-width: 1260px) 680px, 100vw', imgClass: 'category__image' }).category__picture
+        h3.category__title= item.title
