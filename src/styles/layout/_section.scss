@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+// Вертикальні відступи між секціями
+@layer layout {
+  .section {
+    padding-block: $space-l;
+
+    @include mq('md') {
+      padding-block: 64px;
+    }
+
+    @include mq('lg') {
+      padding-block: $space-xl;
+    }
+  }
+}

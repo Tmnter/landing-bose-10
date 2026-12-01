@@ -1,0 +1,53 @@
+@use '../abstracts' as *;
+
+// Модульна сітка: 2 / 6 / 12 колонок.
+// Елементи всередині ставляться через grid-column у батьківських блоках (mix)
+@layer layout {
+  .grid {
+    --grid-columns: #{grid-value('base', 'columns')};
+    --grid-gutter: #{grid-value('base', 'gutter')};
+    --grid-margin: #{grid-value('base', 'margin')};
+
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    width: 100%;
+    max-width: $grid-max-width;
+    margin-inline: auto;
+    padding-inline: var(--grid-margin);
+
+    @include mq('md') {
+      --grid-columns: #{grid-value('md', 'columns')};
+      --grid-gutter: #{grid-value('md', 'gutter')};
+      --grid-margin: #{grid-value('md', 'margin')};
+    }
+
+    @include mq('lg') {
+      --grid-columns: #{grid-value('lg', 'columns')};
+      --grid-gutter: #{grid-value('lg', 'gutter')};
+      --grid-margin: #{grid-value('lg', 'margin')};
+    }
+  }
+
+  // Для перевірки з макетом: додай клас grid--debug і побачиш колонки
+  .grid--debug {
+    position: relative;
+  }
+
+  .grid--debug::before {
+    --col: calc((100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns));
+
+    content: '';
+    position: absolute;
+    inset: 0 var(--grid-margin);
+    z-index: 100;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 12%) 0,
+      rgb(255 0 0 / 12%) var(--col),
+      transparent var(--col),
+      transparent calc(var(--col) + var(--grid-gutter))
+    );
+  }
+}
