@@ -1,0 +1,51 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .button {
+    display: inline-block;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: var(--color-white);
+    background-color: var(--color-black);
+    border: 2px solid var(--color-black);
+    border-radius: 0;
+    transition:
+      background-color $transition,
+      color $transition;
+
+    &:hover {
+      color: var(--color-black);
+      background-color: transparent;
+    }
+
+    &:active {
+      color: var(--color-white);
+      background-color: var(--color-grey-600);
+      border-color: var(--color-grey-600);
+    }
+
+    &--outline {
+      color: var(--color-black);
+      background-color: transparent;
+
+      &:hover {
+        color: var(--color-white);
+        background-color: var(--color-black);
+      }
+    }
+
+    &--light {
+      color: var(--color-black);
+      background-color: var(--color-white);
+      border-color: var(--color-white);
+
+      &:hover {
+        color: var(--color-white);
+        background-color: transparent;
+      }
+    }
+  }
+}

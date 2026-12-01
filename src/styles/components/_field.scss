@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .field {
+    display: block;
+  }
+
+  .field__control {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-grey-300);
+    border-radius: 0;
+    transition: border-color $transition;
+
+    &::placeholder {
+      color: var(--color-grey-600);
+    }
+
+    &:hover {
+      border-color: var(--color-grey-600);
+    }
+
+    &:focus-visible {
+      border-color: var(--color-black);
+      outline: 2px solid var(--color-black);
+      outline-offset: 0;
+    }
+
+    // заповнене поле (працює, бо в кожного поля є placeholder)
+    &:not(:placeholder-shown) {
+      border-color: var(--color-black);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-error);
+    }
+
+    &--textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+  }
+}

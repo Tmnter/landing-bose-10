@@ -1,0 +1,22 @@
+//- Поле форми. Label візуально прихований, текст дублюється в placeholder
+mixin field(opts)
+  .field(class=attributes.class)
+    label.field__label.u-visually-hidden(for=opts.id)= opts.label
+    if opts.textarea
+      textarea.field__control.field__control--textarea(
+        id=opts.id
+        name=opts.name
+        rows="4"
+        placeholder=opts.label
+        autocomplete=opts.autocomplete
+        required=opts.required
+      )
+    else
+      input.field__control(
+        id=opts.id
+        type=opts.type
+        name=opts.name
+        placeholder=opts.label
+        autocomplete=opts.autocomplete
+        required=opts.required
+      )

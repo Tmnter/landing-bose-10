@@ -1,0 +1,43 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .category {
+    position: relative;
+    display: block;
+    height: 260px;
+    overflow: hidden;
+    background-color: var(--color-grey-100);
+
+    @include mq('md') {
+      height: 340px;
+    }
+
+    @include mq('lg') {
+      height: 440px;
+    }
+  }
+
+  .category__picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  .category__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .category:hover .category__image {
+    transform: scale(1.04);
+  }
+
+  .category__title {
+    position: absolute;
+    bottom: $space-s;
+    left: $space-s;
+    font-size: 24px;
+    color: var(--color-white);
+  }
+}

@@ -1,0 +1,119 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 30; // вище за меню, щоб burger/close був клікабельний
+    padding-block: 20px;
+
+    @include mq('md') {
+      padding-block: 32px;
+    }
+  }
+
+  .header__bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__logo {
+    width: 64px;
+
+    @include mq('md') {
+      width: 80px;
+    }
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header__phone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  // номер телефону з'являється на hover (тільки там, де є hover, тобто від md)
+  .header__phone-text {
+    display: none;
+
+    @include mq('md') {
+      display: block;
+      max-width: 0;
+      overflow: hidden;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      transition:
+        max-width 0.3s ease,
+        opacity 0.3s ease;
+    }
+  }
+
+  .header__phone:hover .header__phone-text,
+  .header__phone:focus-visible .header__phone-text {
+    max-width: 200px;
+    opacity: 1;
+  }
+
+  .header__phone-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header__burger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .header__icon-open,
+  .header__icon-close {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header__icon-close {
+    display: none;
+  }
+
+  .header__line {
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: transform $transition;
+    transform-origin: center;
+  }
+
+  // burger hover: середня лінія коротшає
+  .header__burger:hover .header__line--middle {
+    transform: scaleX(0.6);
+  }
+
+  // меню відкрите: burger -> close, світлий колір на темному фоні
+  .menu-toggle:checked ~ .header {
+    color: var(--color-white);
+  }
+
+  .menu-toggle:checked ~ .header .header__icon-open {
+    display: none;
+  }
+
+  .menu-toggle:checked ~ .header .header__icon-close {
+    display: block;
+  }
+
+  // фокус з чекбокса показуємо на burger-і
+  .menu-toggle:focus-visible ~ .header .header__burger {
+    @include focus-ring;
+  }
+}

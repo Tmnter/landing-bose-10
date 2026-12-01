@@ -1,0 +1,4 @@
+//- Іконка зі спрайту. Колір береться з currentColor
+mixin icon(name)
+  svg.icon(class=attributes.class aria-hidden="true" focusable="false")
+    use(href="#icon-" + name)

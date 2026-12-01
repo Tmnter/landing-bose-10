@@ -1,0 +1,6 @@
+# @layer працює з Chrome 99, Firefox 97, Safari 15.4 (caniuse.com/css-cascade-layers)
+chrome >= 99
+edge >= 99
+firefox >= 97
+safari >= 15.4
+ios_saf >= 15.4

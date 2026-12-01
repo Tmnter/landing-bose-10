@@ -1,0 +1,85 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    overflow-y: auto;
+    color: var(--color-white);
+    background-color: var(--color-black);
+    visibility: hidden; // закрите меню не потрапляє в Tab
+    opacity: 0;
+    transition:
+      opacity $transition,
+      visibility $transition;
+  }
+
+  .menu-toggle:checked ~ .menu {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .menu__inner {
+    padding-block: 100px 48px;
+  }
+
+  .menu__list {
+    grid-column: 1 / -1;
+    margin-bottom: $space-l;
+
+    @include mq('md') {
+      grid-column: 1 / span 4;
+    }
+
+    @include mq('lg') {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  .menu__link {
+    display: block;
+    padding-block: 8px;
+    font-size: 32px;
+    font-weight: 700;
+    transition: opacity $transition;
+
+    @include mq('md') {
+      font-size: 44px;
+    }
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  .menu__contacts {
+    grid-column: 1 / -1;
+
+    @include mq('md') {
+      grid-column: 1 / span 4;
+    }
+
+    @include mq('lg') {
+      grid-column: 8 / span 5;
+    }
+  }
+
+  .menu__label {
+    margin-bottom: $space-xs;
+    color: var(--color-grey-300);
+  }
+
+  .menu__phone {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .menu__email {
+    display: block;
+    margin-top: $space-xs;
+  }
+}

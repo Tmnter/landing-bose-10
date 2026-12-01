@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+// Блок не має зовнішніх відступів і позиціонування. Це робить батько через mix
+@layer components {
+  .product-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card__picture {
+    background-color: var(--color-grey-100);
+  }
+
+  .product-card__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .product-card__title {
+    margin-top: $space-s;
+    font-size: 20px;
+  }
+
+  .product-card__text {
+    margin-top: $space-xs;
+    color: var(--color-grey-600);
+  }
+
+  .product-card__price {
+    margin-top: $space-s;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .product-card__button {
+    align-self: flex-start;
+    margin-top: $space-s;
+  }
+}

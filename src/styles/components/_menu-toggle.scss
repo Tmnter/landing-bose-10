@@ -1,0 +1,7 @@
+// Чекбокс-перемикач меню. Сам нічого не малює (він u-visually-hidden),
+// всі стани :checked описані в header.scss та menu.scss
+@layer components {
+  .menu-toggle {
+    position: absolute;
+  }
+}

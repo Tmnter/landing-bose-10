@@ -1,0 +1,17 @@
+include mixins/icon
+include mixins/picture
+include mixins/button
+include mixins/field
+
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= site.title
+    meta(name="description" content=site.description)
+    link(rel="icon" href="/favicon.svg" type="image/svg+xml")
+    link(rel="stylesheet" href="/src/styles/main.scss")
+  body
+    include ../icons/sprite.svg
+    block content

@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contacts__title {
+    grid-column: 1 / -1;
+    margin-bottom: $space-m;
+  }
+
+  .contacts__form {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: $space-s;
+    margin-bottom: $space-l;
+
+    @include mq('md') {
+      grid-column: 1 / span 4;
+    }
+
+    @include mq('lg') {
+      grid-column: 1 / span 6;
+      margin-bottom: 0;
+    }
+  }
+
+  .contacts__submit {
+    justify-self: start;
+  }
+
+  .contacts__info {
+    grid-column: 1 / -1;
+    display: grid;
+    align-content: start;
+    gap: $space-xs;
+
+    @include mq('md') {
+      grid-column: 1 / span 4;
+    }
+
+    @include mq('lg') {
+      grid-column: 8 / span 5;
+    }
+  }
+
+  .contacts__link {
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .contacts__address {
+    color: var(--color-grey-600);
+  }
+}

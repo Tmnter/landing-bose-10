@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+
+    @include mq('md') {
+      font-size: 36px;
+    }
+
+    @include mq('lg') {
+      font-size: 44px;
+    }
+  }
+}

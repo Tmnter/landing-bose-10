@@ -1,0 +1,9 @@
+// 1. порядок шарів (див. _layers.scss), він має бути першим у CSS
+@use 'layers';
+
+// 2. самі стилі, кожен partial обгорнутий у свій @layer
+@use 'reset';
+@use 'base';
+@use 'layout';
+@use 'components';
+@use 'utilities';

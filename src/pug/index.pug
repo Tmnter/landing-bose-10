@@ -1,0 +1,18 @@
+extends layout
+
+block content
+  //- Чекбокс стоїть першим, щоб з нього працювали селектори :checked ~ ...
+  input.menu-toggle.u-visually-hidden#menu-toggle(type="checkbox" aria-label="Open menu")
+
+  include includes/header
+  include includes/menu
+
+  main
+    include includes/hero
+    include includes/recommended
+    include includes/categories
+    include includes/benefits
+    include includes/banner
+    include includes/contacts
+
+  include includes/footer

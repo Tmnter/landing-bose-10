@@ -1,0 +1,14 @@
+@use '../abstracts' as *;
+
+// CSS custom properties, дублюють SCSS-змінні (щоб їх було видно в DevTools)
+@layer base {
+  :root {
+    --color-black: #{$color-black};
+    --color-white: #{$color-white};
+    --color-grey-100: #{$color-grey-100};
+    --color-grey-300: #{$color-grey-300};
+    --color-grey-600: #{$color-grey-600};
+    --color-error: #{$color-error};
+    --font-main: #{$font-main};
+  }
+}

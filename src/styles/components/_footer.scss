@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .footer {
+    padding-block: $space-l;
+    color: var(--color-white);
+    background-color: var(--color-black);
+  }
+
+  .footer__inner {
+    align-items: center;
+    row-gap: $space-s;
+  }
+
+  .footer__logo {
+    grid-column: 1 / -1;
+    width: 64px;
+
+    @include mq('md') {
+      grid-column: 1 / span 2;
+    }
+  }
+
+  .footer__list {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: $space-m;
+
+    @include mq('md') {
+      grid-column: 3 / span 2;
+    }
+  }
+
+  .footer__link:hover {
+    text-decoration: underline;
+  }
+
+  .footer__copy {
+    grid-column: 1 / -1;
+    color: var(--color-grey-300);
+
+    @include mq('md') {
+      grid-column: 5 / span 2;
+      text-align: right;
+    }
+  }
+}

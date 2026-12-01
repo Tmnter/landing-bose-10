@@ -1,0 +1,7 @@
+//- Кнопка або посилання-кнопка. modifier: 'light' | 'outline'
+mixin button(text, href, modifier)
+  - var cls = 'button' + (modifier ? ' button--' + modifier : '')
+  if href
+    a(class=cls + ' ' + (attributes.class || '') href=href)= text
+  else
+    button(class=cls + ' ' + (attributes.class || '') type="submit")= text

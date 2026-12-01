@@ -1,0 +1,26 @@
+//- image: { name, alt, width, height, sizes, mobile, eager, imgClass }
+//- Ширини мають збігатися зі scripts/optimize-images.js
+mixin picture(image)
+  - var widths = [480, 960, 1600]
+  - var formats = [['avif', 'image/avif'], ['webp', 'image/webp']]
+  - var srcset = function (name, ext) { return widths.map(function (w) { return '/img/' + name + '-' + w + '.' + ext + ' ' + w + 'w' }).join(', ') }
+  - var sizes = image.sizes || '100vw'
+  picture(class=attributes.class)
+    //- інша картинка для мобільних (art direction)
+    if image.mobile
+      each format in formats
+        source(media="(max-width: 743px)" type=format[1] srcset=srcset(image.mobile, format[0]) sizes=sizes)
+    each format in formats
+      source(type=format[1] srcset=srcset(image.name, format[0]) sizes=sizes)
+    img(
+      class=image.imgClass
+      src="/img/" + image.name + "-960.jpg"
+      srcset=srcset(image.name, 'jpg')
+      sizes=sizes
+      width=image.width || 1600
+      height=image.height || 1000
+      alt=image.alt || ""
+      loading=image.eager ? false : "lazy"
+      fetchpriority=image.eager ? "high" : false
+      decoding="async"
+    )
