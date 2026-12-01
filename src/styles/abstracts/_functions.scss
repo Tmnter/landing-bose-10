@@ -1,0 +1,7 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// grid-value('md', 'columns') -> 6
+@function grid-value($breakpoint, $key) {
+  @return map.get(map.get($grid, $breakpoint), $key);
+}

@@ -1,0 +1,48 @@
+// Брейкпоінти (mobile first): базові стилі = 320, md = 744, lg = 1260
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+
+// Модульна сітка з макета (Table 1)
+$grid-max-width: 1260px;
+$grid: (
+  'base': (
+    'columns': 2,
+    'gutter': 20px,
+    'margin': 20px,
+  ),
+  'md': (
+    'columns': 6,
+    'gutter': 24px,
+    'margin': 72px,
+  ),
+  'lg': (
+    'columns': 12,
+    'gutter': 24px,
+    'margin': 120px,
+  ),
+);
+
+// Кольори (звір з Dev Mode у Figma)
+$color-black: #000;
+$color-white: #fff;
+$color-grey-100: #f4f4f4;
+$color-grey-300: #d0d0d0;
+$color-grey-600: #6b6b6b;
+$color-error: #c4161c;
+$color-hero-from: #fafafa;
+$color-hero-to: #dcdcdc;
+
+// Шрифти
+$font-main: 'Helvetica Neue', arial, sans-serif;
+
+// Відступи
+$space-xs: 8px;
+$space-s: 16px;
+$space-m: 24px;
+$space-l: 48px;
+$space-xl: 96px;
+
+// Інше
+$transition: 0.2s ease;

@@ -1,0 +1,14 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Media query, тільки min-width (mobile first): @include mq('md') { ... }
+@mixin mq($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $color-black;
+  outline-offset: 3px;
+}
